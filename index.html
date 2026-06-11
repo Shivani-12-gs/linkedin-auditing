@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GrowthPulse — Turn Your LinkedIn From Invisible to Influential</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-dark:  #005d8f;
+    --blue-main:  #0077b5;
+    --blue-light: #93ccff;
+    --blue-pale:  #cde5ff;
+    --bg-light:   #f7fafc;
+    --bg-gray:    #f1f4f6;
+    --dark:       #2d3133;
+    --text-dark:  #181c1e;
+    --text-mid:   #404850;
+    --text-muted: #6b7280;
+    --border:     rgba(191,199,209,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 80px;
+    background: rgba(247,250,252,0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+  }
+  .nav-logo { font-size: 20px; font-weight: 700; color: var(--blue-dark); }
+  .nav-links { display: flex; gap: 48px; }
+  .nav-links a { font-size: 16px; color: var(--text-mid); transition: color .2s; }
+  .nav-links a:hover { color: var(--blue-dark); }
+  .nav-cta {
+    background: var(--blue-main);
+    color: #f3f7ff;
+    font-size: 16px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    transition: background .2s, transform .15s;
+    cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 160px 80px 80px;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .hero-left { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,93,143,0.1);
+    color: var(--blue-dark);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .14px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    width: fit-content;
+  }
+  .hero-badge svg { flex-shrink: 0; }
+  .hero-h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: -.96px;
+    color: var(--text-dark);
+  }
+  .hero-h1 .blue { color: var(--blue-main); }
+  .hero-h1 em { font-style: italic; }
+  .hero-sub {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--text-mid);
+    max-width: 576px;
+  }
+  .hero-btns { display: flex; gap: 24px; padding-top: 24px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue-dark);
+    color: #fff;
+    font-size: 16px;
+    padding: 13px 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    border: none;
+    text-align: center;
+  }
+  .btn-primary:hover { background: #004a72; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--blue-dark);
+    color: var(--blue-dark);
+    font-size: 16px;
+    padding: 13px 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    transition: background .2s, transform .15s;
+    text-align: center;
+  }
+  .btn-outline:hover { background: rgba(0,93,143,0.06); transform: translateY(-1px); }
+
+  .hero-right { flex: 1; position: relative; }
+  .hero-img-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    padding: 9px;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+  }
+  .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .hero-stat-badge {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    background: #fff;
+    border: 1px solid rgba(191,199,209,0.2);
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+  .hero-stat-bar {
+    width: 12px;
+    height: 80px;
+    background: var(--blue-main);
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .hero-stat-label { font-size: 14px; font-weight: 600; color: var(--text-dark); letter-spacing:.14px; }
+  .hero-stat-sub { font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements {
+    background: var(--bg-gray);
+    padding: 80px 24px;
+  }
+  .achievements-inner { max-width: 1280px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 80px; }
+  .section-header h2 { font-size: 24px; font-weight: 600; letter-spacing: -.24px; color: var(--text-dark); margin-bottom: 12px; }
+  .section-header p { font-size: 16px; color: var(--text-mid); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid rgba(191,199,209,0.1);
+    border-radius: 8px;
+    padding: 49px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .stat-card:hover { box-shadow: 0 8px 24px rgba(0,119,181,0.12); transform: translateY(-3px); }
+  .stat-card img { width: 40px; height: 24px; object-fit: contain; }
+  .stat-card .stat-num { font-size: 16px; color: var(--blue-dark); margin-top: 8px; }
+  .stat-card .stat-lbl { font-size: 16px; color: var(--text-mid); line-height: 24px; }
+
+  /* ── LEAD FORM ── */
+  #lead-form {
+    padding: 80px 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .lead-form-card {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    border: 1px solid rgba(191,199,209,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  .form-left {
+    background: var(--blue-main);
+    padding: 80px;
+    flex: 0 0 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .form-left h2 { font-size: 20px; font-weight: 600; color: #fff; line-height: 28px; }
+  .form-left p { font-size: 16px; color: rgba(255,255,255,0.9); line-height: 24px; }
+  .form-feature { display: flex; align-items: center; gap: 12px; }
+  .form-feature svg { flex-shrink: 0; }
+  .form-feature span { font-size: 16px; color: #fff; }
+  .form-right { background: #fff; padding: 80px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+  .form-group label { font-size: 14px; font-weight: 600; color: var(--text-dark); letter-spacing: .14px; }
+  .form-group input {
+    border: 1px solid #bfc7d1;
+    border-radius: 4px;
+    padding: 15px 25px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    background: #fff;
+  }
+  .form-group input::placeholder { color: var(--text-muted); }
+  .form-group input:focus { border-color: var(--blue-main); box-shadow: 0 0 0 3px rgba(0,119,181,0.12); }
+  .form-submit {
+    width: 100%;
+    background: var(--blue-dark);
+    color: #fff;
+    font-size: 16px;
+    font-family: inherit;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    margin-top: 4px;
+  }
+  .form-submit:hover { background: #004a72; transform: translateY(-1px); }
+  .form-submit:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+  .form-msg { margin-top: 14px; font-size: 14px; text-align: center; display: none; }
+  .form-msg.success { color: #16a34a; display: block; }
+  .form-msg.error { color: #dc2626; display: block; }
+
+  /* ── AUDIT OFFER ── */
+  #audit {
+    background: var(--dark);
+    padding: 80px 24px;
+  }
+  .audit-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+  }
+  .audit-left { flex: 0 0 704px; max-width: 704px; display: flex; flex-direction: column; gap: 24px; }
+  .audit-h2 { font-size: 48px; font-weight: 700; line-height: 56px; letter-spacing: -.96px; color: #fff; }
+  .audit-h2 .accent { color: var(--blue-light); }
+  .audit-sub { font-size: 16px; color: rgba(224,227,229,0.8); line-height: 24px; }
+  .audit-features { display: flex; flex-direction: column; gap: 24px; padding: 24px 0 56px; }
+  .audit-feature { display: flex; gap: 24px; }
+  .audit-feature-icon { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; }
+  .audit-feature h4 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+  .audit-feature p { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .btn-audit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue-main);
+    color: #fff;
+    font-size: 16px;
+    font-family: inherit;
+    padding: 24px 80px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .btn-audit:hover { background: #005a8a; transform: translateY(-1px); }
+
+  .audit-right { flex: 1; display: flex; flex-direction: column; }
+  .audit-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 81px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .audit-badge {
+    position: absolute;
+    top: -24px;
+    left: -24px;
+    background: var(--blue-dark);
+    border-radius: 4px;
+    padding: 24px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  }
+  .audit-badge span { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 1.2px; text-transform: uppercase; }
+  .strategist { display: flex; align-items: center; gap: 24px; }
+  .strategist-avatar {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    border: 2px solid var(--blue-main);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .strategist-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .strategist-name { font-size: 16px; color: #fff; }
+  .strategist-role { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .audit-quote { font-size: 16px; font-style: italic; color: #fff; line-height: 24px; }
+  .audit-stars { display: flex; gap: 4px; }
+  .audit-stars svg { width: 20px; height: 19px; }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    padding: 80px 24px;
+    background: var(--bg-light);
+  }
+  .reviews-inner { max-width: 1280px; margin: 0 auto; }
+  .reviews-inner h2 { text-align: center; font-size: 16px; color: var(--text-dark); margin-bottom: 80px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid rgba(191,199,209,0.2);
+    border-radius: 8px;
+    padding: 49px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .review-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .review-text { font-size: 16px; font-style: italic; color: var(--text-mid); line-height: 24px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .reviewer-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+  .reviewer-role { font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+
+  /* ── FAQ ── */
+  #faq {
+    background: var(--bg-gray);
+    padding: 80px 240px;
+  }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-inner > h2 { text-align: center; font-size: 16px; color: var(--text-dark); margin-bottom: 80px; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: #fff;
+    border: 1px solid rgba(191,199,209,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-dark);
+    text-align: left;
+    transition: background .15s;
+  }
+  .faq-q:hover { background: var(--bg-gray); }
+  .faq-arrow {
+    width: 12px;
+    height: 8px;
+    flex-shrink: 0;
+    transition: transform .25s;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 24px;
+    padding: 0 48px;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 48px 24px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 80px 24px 0;
+  }
+  .footer-top {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+  .footer-brand { max-width: 351px; display: flex; flex-direction: column; gap: 12px; }
+  .footer-logo { font-size: 20px; font-weight: 700; color: var(--blue-light); }
+  .footer-desc { font-size: 16px; color: rgba(224,227,229,0.7); line-height: 24px; }
+  .footer-social { display: flex; gap: 24px; padding-top: 12px; }
+  .footer-social a { opacity: .7; transition: opacity .2s; }
+  .footer-social a:hover { opacity: 1; }
+  .footer-links { display: grid; grid-template-columns: repeat(2, auto); gap: 80px; }
+  .footer-col h4 { font-size: 16px; color: var(--blue-pale); margin-bottom: 24px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul li a { font-size: 16px; color: rgba(224,227,229,0.7); transition: color .2s; }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 24px 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy { font-size: 16px; color: rgba(224,227,229,0.5); }
+  .footer-status { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(224,227,229,0.5); }
+  .status-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    #hero { padding: 120px 40px 60px; gap: 40px; }
+    nav { padding: 0 40px; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .audit-inner { flex-direction: column; }
+    .audit-left { max-width: 100%; flex: unset; }
+    #faq { padding: 80px 40px; }
+  }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    #hero { flex-direction: column; padding: 120px 24px 60px; }
+    .hero-stat-badge { bottom: 10px; right: 0; }
+    .lead-form-card { flex-direction: column; }
+    .form-left { flex: unset; }
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { flex-direction: column; }
+  }
+  @media (max-width: 600px) {
+    .hero-h1 { font-size: 32px; line-height: 40px; }
+    .audit-h2 { font-size: 32px; line-height: 40px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .btn-audit { padding: 18px 40px; }
+    .audit-card { padding: 60px 40px 40px; }
+    nav { padding: 0 20px; }
+    #hero { padding: 100px 20px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">GrowthPulse</div>
+  <div class="nav-links">
+    <a href="#achievements">Features</a>
+    <a href="#reviews">Case Studies</a>
+    <a href="#audit">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="#lead-form">Get Started</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <svg width="17" height="16" fill="none" viewBox="0 0 17 16">
+        <circle cx="8.5" cy="8" r="8" fill="#005d8f" opacity=".2"/>
+        <path d="M5.5 8l2 2 4-4" stroke="#005d8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Trusted by 100+ Industry Leaders
+    </div>
+    <h1 class="hero-h1">
+      Turn Your LinkedIn From<br>
+      <span class="blue">Invisible</span> to <em>Influential</em>
+    </h1>
+    <p class="hero-sub">
+      We help founders and corporate leaders build commanding personal brands that attract high-ticket opportunities and establish true industry authority.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#lead-form">Start Growing Today</a>
+      <a class="btn-outline" href="#audit">Get Your Profile Audit</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="https://www.figma.com/api/mcp/asset/65c55d00-5a51-446a-877e-d90d0f241caa" alt="Executive Growth" />
+    </div>
+    <div class="hero-stat-badge">
+      <div class="hero-stat-bar"></div>
+      <div>
+        <div class="hero-stat-label">+340% Engagement</div>
+        <div class="hero-stat-sub">Last 30 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ACHIEVEMENTS
+═══════════════════════════════════════════ -->
+<section id="achievements">
+  <div class="achievements-inner">
+    <div class="section-header">
+      <h2>Real Growth. Real Results.</h2>
+      <p>Quantifiable impact for professional personal brands.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <svg width="40" height="20" viewBox="0 0 40 20" fill="none"><rect width="40" height="20" rx="4" fill="#E6F4FA"/><text x="50%" y="14" text-anchor="middle" font-family="Inter" font-size="10" fill="#005d8f" font-weight="600">👥</text></svg>
+        <div class="stat-num">100+</div>
+        <div class="stat-lbl">Leaders<br>Coached</div>
+      </div>
+      <div class="stat-card">
+        <svg width="34" height="20" viewBox="0 0 34 20" fill="none"><rect width="34" height="20" rx="4" fill="#E6F4FA"/><text x="50%" y="14" text-anchor="middle" font-family="Inter" font-size="10" fill="#005d8f" font-weight="600">📈</text></svg>
+        <div class="stat-num">12M+</div>
+        <div class="stat-lbl">Total<br>Impressions</div>
+      </div>
+      <div class="stat-card">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#E6F4FA"/><text x="50%" y="26" text-anchor="middle" font-family="Inter" font-size="18" fill="#005d8f">🏆</text></svg>
+        <div class="stat-num">Top Voice</div>
+        <div class="stat-lbl">Badge<br>Achievements</div>
+      </div>
+      <div class="stat-card">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="8" fill="#E6F4FA"/><text x="50%" y="23" text-anchor="middle" font-family="Inter" font-size="16" fill="#005d8f">🎯</text></svg>
+        <div class="stat-num">85%</div>
+        <div class="stat-lbl">Inbound<br>Increase</div>
+      </div>
+      <div class="stat-card">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="8" fill="#E6F4FA"/><text x="50%" y="23" text-anchor="middle" font-family="Inter" font-size="16" fill="#005d8f">⚡</text></svg>
+        <div class="stat-num">24/7</div>
+        <div class="stat-lbl">Brand Authority</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LEAD FORM
+═══════════════════════════════════════════ -->
+<section id="lead-form">
+  <div class="lead-form-card">
+    <!-- LEFT PANEL -->
+    <div class="form-left">
+      <h2>Let's Build Your LinkedIn Presence Together</h2>
+      <p>Take the first step towards professional influence. Our strategists will analyze your goals and craft a custom growth roadmap.</p>
+      <div class="form-feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="10" fill="rgba(255,255,255,0.25)"/>
+          <path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Tailored Content Strategy</span>
+      </div>
+      <div class="form-feature">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="10" fill="rgba(255,255,255,0.25)"/>
+          <path d="M6 10l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Targeted Network Expansion</span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL — FORM -->
+    <div class="form-right">
+      <div class="form-group">
+        <label for="f-name">Full Name</label>
+        <input id="f-name" type="text" placeholder="John Doe" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="f-email">Email Address</label>
+        <input id="f-email" type="email" placeholder="john@company.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="f-phone">Phone Number</label>
+        <input id="f-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" />
+      </div>
+      <button class="form-submit" id="form-btn" onclick="submitLeadForm()">Get My Growth Plan</button>
+      <div class="form-msg" id="form-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     AUDIT OFFER
+═══════════════════════════════════════════ -->
+<section id="audit">
+  <div class="audit-inner">
+    <div class="audit-left">
+      <h2 class="audit-h2">Get a Complete LinkedIn Audit for Just <span class="accent">₹1</span></h2>
+      <p class="audit-sub">A zero-risk, high-reward deep dive into your professional profile. No fluff, just actionable strategy.</p>
+
+      <div class="audit-features">
+        <div class="audit-feature">
+          <svg class="audit-feature-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="#93ccff" stroke-width="1.5"/>
+            <path d="M6 10l3 3 5-5" stroke="#93ccff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Profile review</h4>
+            <p>Optimization of headline, bio, and visual assets.</p>
+          </div>
+        </div>
+        <div class="audit-feature">
+          <svg class="audit-feature-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="#93ccff" stroke-width="1.5"/>
+            <path d="M6 10l3 3 5-5" stroke="#93ccff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Content gap analysis</h4>
+            <p>Identify topics where you can lead the conversation.</p>
+          </div>
+        </div>
+        <div class="audit-feature">
+          <svg class="audit-feature-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="#93ccff" stroke-width="1.5"/>
+            <path d="M6 10l3 3 5-5" stroke="#93ccff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Brand direction</h4>
+            <p>Defining your unique professional voice and angle.</p>
+          </div>
+        </div>
+        <div class="audit-feature">
+          <svg class="audit-feature-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="#93ccff" stroke-width="1.5"/>
+            <path d="M6 10l3 3 5-5" stroke="#93ccff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Action steps</h4>
+            <p>A clear 30-day plan to boost your visibility immediately.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn-audit" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Book My Audit Now</a>
+      <!-- <a class="btn-audit" href="https://www.upilinks.in/payment-link/upi1577632835" target="_blank" rel="noopener">Book My Audit Now</a> -->
+    
+    </div>
+
+    <div class="audit-right">
+      <div class="audit-card">
+        <div class="audit-badge"><span>LIMITED OFFER</span></div>
+        <div class="strategist">
+          <div class="strategist-avatar">
+            <img src="https://www.figma.com/api/mcp/asset/fc3f38cb-afda-41f2-b6f6-f2f7047afc06" alt="Arjun Sharma" />
+          </div>
+          <div>
+            <div class="strategist-name">Arjun Sharma</div>
+            <div class="strategist-role">Senior Brand Strategist</div>
+          </div>
+        </div>
+        <p class="audit-quote">"The audit is the foundation. Most leaders have the expertise but lack the structure to showcase it effectively. We fix that in 30 minutes."</p>
+        <div class="audit-stars">
+          <svg viewBox="0 0 20 19" fill="#f59e0b"><path d="M10 1l2.39 6.26H19l-5.19 3.77 1.99 6.24L10 13.27l-5.8 4-1.99-6.24L2 7.26h6.61z"/></svg>
+          <svg viewBox="0 0 20 19" fill="#f59e0b"><path d="M10 1l2.39 6.26H19l-5.19 3.77 1.99 6.24L10 13.27l-5.8 4-1.99-6.24L2 7.26h6.61z"/></svg>
+          <svg viewBox="0 0 20 19" fill="#f59e0b"><path d="M10 1l2.39 6.26H19l-5.19 3.77 1.99 6.24L10 13.27l-5.8 4-1.99-6.24L2 7.26h6.61z"/></svg>
+          <svg viewBox="0 0 20 19" fill="#f59e0b"><path d="M10 1l2.39 6.26H19l-5.19 3.77 1.99 6.24L10 13.27l-5.8 4-1.99-6.24L2 7.26h6.61z"/></svg>
+          <svg viewBox="0 0 20 19" fill="#f59e0b"><path d="M10 1l2.39 6.26H19l-5.19 3.77 1.99 6.24L10 13.27l-5.8 4-1.99-6.24L2 7.26h6.61z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     REVIEWS
+═══════════════════════════════════════════ -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <h2>What Our Clients Say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p class="review-text">"GrowthPulse helped me clarify my message. Within 3 weeks, I was invited to speak at two major industry conferences."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">
+            <img src="https://www.figma.com/api/mcp/asset/3b041bde-7c42-44ae-ae73-0ff8745df43b" alt="Sarah Jenkins" />
+          </div>
+          <div>
+            <div class="reviewer-name">Sarah Jenkins</div>
+            <div class="reviewer-role">CTO, FinTech Global</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">"The content strategy they built is so seamless. I spend 20 minutes a week, but my engagement has tripled."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">
+            <img src="https://www.figma.com/api/mcp/asset/64ebb5ba-fddf-479e-9ab2-2936938cfeb4" alt="David Chen" />
+          </div>
+          <div>
+            <div class="reviewer-name">David Chen</div>
+            <div class="reviewer-role">Founder, Nexus AI</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">"They don't just grow numbers; they grow the right kind of network. My inbound leads are now purely C-suite."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">
+            <img src="https://www.figma.com/api/mcp/asset/3249888a-a641-4f0f-9ce8-3ff972bb44cc" alt="Elena Rodriguez" />
+          </div>
+          <div>
+            <div class="reviewer-name">Elena Rodriguez</div>
+            <div class="reviewer-role">Partner, V&R Legal</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">"Working with GrowthPulse was the best investment I made for my career transition. Highly recommended."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">
+            <img src="https://www.figma.com/api/mcp/asset/622254c6-92bd-48d5-9aa4-1ca84af9b1ae" alt="Michael Brooks" />
+          </div>
+          <div>
+            <div class="reviewer-name">Michael Brooks</div>
+            <div class="reviewer-role">Ex-VP, Fortune 500</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section id="faq">
+  <div class="faq-inner">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long before I see results?
+          <svg class="faq-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#404850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Most clients see measurable engagement growth within the first 2–4 weeks. Significant profile authority and inbound opportunities typically develop over 60–90 days of consistent execution.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you write the content for me?
+          <svg class="faq-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#404850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Yes — our strategists craft your posts, articles, and profile copy in your authentic voice. You review and approve everything before it goes live.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this automated?
+          <svg class="faq-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#404850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">No. Every piece of content and strategy is created by a human strategist dedicated to your account. We use data tools for analytics, but never bots for engagement.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Which package is right for me?
+          <svg class="faq-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#404850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Start with the ₹1 LinkedIn Audit — it gives our team everything needed to recommend the right package for your goals and current profile state.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you handle connection requests?
+          <svg class="faq-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#404850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Our outreach packages include strategic connection campaigns targeting your ideal audience — decision-makers, peers, and media contacts in your industry.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is my data secure?
+          <svg class="faq-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#404850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Absolutely. We never store your LinkedIn credentials. All data is handled under strict NDA and our privacy policy. We comply with GDPR and India's DPDP Act.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">GrowthPulse</div>
+      <p class="footer-desc">Building personal brands that stand out in the digital landscape. We empower leaders to turn their network into their greatest asset.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect width="20" height="20" rx="4" fill="rgba(255,255,255,0.15)"/>
+            <path d="M6 8.5v5.5M6 6a.5.5 0 110 1 .5.5 0 010-1zM9 14V11c0-1.1.9-2 2-2s2 .9 2 2v3" stroke="#e0e3e5" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect width="20" height="20" rx="4" fill="rgba(255,255,255,0.15)"/>
+            <path d="M4 5l5 6-5 5h1.5l4.25-4.75L13.5 16H16l-5.25-6.25L15.5 5H14l-3.75 4.25L7 5H4z" fill="#e0e3e5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">LinkedIn Strategy Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@growthpulse.com">hello@growthpulse.com</a></li>
+          <li><a href="tel:+911244567890">+91 124 456 7890</a></li>
+          <li><a href="#">Cyber City, Gurugram, India</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 GrowthPulse Strategic Partners. All rights reserved.</p>
+    <div class="footer-status">
+      <div class="status-dot"></div>
+      System Status: Active
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+  // ── AppScript URL ────────────────────────────────────────
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyh_Mhl8bPYNnh7GAj94EecKONtAvNmtya3Ji3erNFeEt_Yn_1E_7Wk-RMGvaIJpxB87Q/exec";
+
+  // ── FAQ accordion ─────────────────────────────────────────
+  function toggleFaq(btn) {
+    var item = btn.parentElement;
+    var isOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(el) {
+      el.classList.remove("open");
+    });
+    if (!isOpen) item.classList.add("open");
+  }
+
+  // ── Lead form submission ───────────────────────────────────
+  function submitLeadForm() {
+    var name  = document.getElementById("f-name").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var phone = document.getElementById("f-phone").value.trim();
+    var msg   = document.getElementById("form-msg");
+    var btn   = document.getElementById("form-btn");
+
+    msg.className = "form-msg";
+    msg.style.display = "none";
+
+    if (!name || !email || !phone) {
+      msg.textContent = "Please fill in all fields before submitting.";
+      msg.className = "form-msg error";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function() {
+        showSuccess();
+      })
+      .catch(function() {
+        showError();
+      });
+  }
+
+  function showSuccess() {
+    var btn = document.getElementById("form-btn");
+    var msg = document.getElementById("form-msg");
+    btn.disabled = false;
+    btn.textContent = "Get My Growth Plan";
+    msg.textContent = "✅ Thank you! We'll be in touch soon.";
+    msg.className = "form-msg success";
+    document.getElementById("f-name").value = "";
+    document.getElementById("f-email").value = "";
+    document.getElementById("f-phone").value = "";
+  }
+
+  function showError() {
+    var btn = document.getElementById("form-btn");
+    var msg = document.getElementById("form-msg");
+    btn.disabled = false;
+    btn.textContent = "Get My Growth Plan";
+    msg.textContent = "⚠️ Something went wrong. Please try again.";
+    msg.className = "form-msg error";
+  }
+
+  // ── Smooth scroll for nav links ───────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener("click", function(e) {
+      var target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+</script>
+</body>
+</html>
